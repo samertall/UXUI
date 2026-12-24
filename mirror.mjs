@@ -21,5 +21,5 @@ let next=0;
 async function worker(){while(next<wanted.length){const item=wanted[next++];try{await mirror(item)}catch(err){failed.push({slug:item.slug,index:item.index,error:err.message})}finally{finished++;if(finished%50===0||finished===wanted.length)console.log('Mirrored progress: '+finished+'/'+wanted.length+'; '+saved+' saved; '+failed.length+' errors; '+(bytes/1024/1024).toFixed(1)+' MiB') }}}
 await Promise.all(Array.from({length:8},worker));
 console.log('Image archive complete: '+saved+' of '+wanted.length+'; '+(bytes/1024/1024).toFixed(1)+' MiB.');
-if(failed.length){console.warn(JSON.stringify(failed));if(saved===0)process.exit(1)}
+if(failed.length){console.warn(JSON.stringify(failed));process.exit(1)}
 await fs.writeFile('mirror-report.json',JSON.stringify({total:wanted.length,saved,failed,bytes},null,2));
