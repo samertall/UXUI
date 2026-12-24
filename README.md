@@ -1,4 +1,4 @@
-# UXUI by SamerTall
+# UXUI by Samer Tallauze
 
 An independent design-inspiration archive curated by Samer Tallauze, with 50 individually routed editorial design studies and credited Behance sources.
 
@@ -8,7 +8,7 @@ An independent design-inspiration archive curated by Samer Tallauze, with 50 ind
 
 ## Original project assets
 
-The original designers retain their rights. The archive's owner has stated that they have permission to use the selected works. The owner subsequently enabled authenticated Behance access, allowing the archive to record original still-image modules. Editorial covers remain as fallbacks for projects with no archived media. To add authorized project art, put the original JPG, JPEG, PNG, WebP, AVIF or GIF files in `media/<project-slug>/` (e.g. `media/zixo/01-cover.webp`, `02-overview.webp`). The first alphabetically sorted image becomes the thumbnail, and all images are displayed in order on the case page. Rebuild to publish them. Original source links and credits are preserved. The site makes no claims of authorship or independently verified project performance.
+The original designers retain their rights. The archive's owner has stated that they have permission to use the selected works. The owner subsequently enabled authenticated Behance access, allowing the archive to record original still-image modules. Editorial covers remain as fallbacks for projects with no archived media. To add authorized project art, put the original JPG, JPEG, PNG, WebP, AVIF or GIF files in `media/<project-slug>/` (e.g. `media/zixo/01-cover.webp`, `02-overview.webp`). The first alphabetically sorted image becomes the thumbnail, and all images are displayed in order on the case page. Rebuild to publish them. Original source references are preserved in the repository and page metadata, with creator attribution displayed in the archive. The site makes no claims of authorship or independently verified project performance.
 
 ## Deployment
 

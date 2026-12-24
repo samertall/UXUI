@@ -1,6 +1,24 @@
 (()=>{const key='samertall-uxui-saved';let saved;try{saved=new Set(JSON.parse(localStorage.getItem(key)||'[]'))}catch{saved=new Set()}const cards=Array.from(document.querySelectorAll('[data-card]')),grid=document.querySelector('#projects'),search=document.querySelector('#search'),sort=document.querySelector('#sort'),count=document.querySelector('#result-count'),empty=document.querySelector('#empty');let mode='all';const params=new URLSearchParams(location.search);if(params.get('category')&&['fintech','saas','mobile','commerce','systems'].includes(params.get('category')))mode=params.get('category');if(params.get('saved')==='1')mode='saved';
 function updateSave(){document.querySelectorAll('[data-save]').forEach(b=>{const state=saved.has(b.dataset.save);b.setAttribute('aria-pressed',String(state));const label=b.querySelector('[data-save-label]');if(label)label.textContent=state?'Saved design':'Save design';if(!label)b.setAttribute('aria-label',(state?'Remove saved ':'Save ')+(b.closest('.project')?.querySelector('h3')?.textContent||'design'))});document.querySelectorAll('[data-save-count]').forEach(x=>x.textContent=saved.size);try{localStorage.setItem(key,JSON.stringify([...saved]))}catch{}}
 const $=q=>document.querySelector(q);
+const themeButton=$('#theme-toggle');
+const themeKey='samertall-uxui-theme';
+function syncTheme(){
+ const dark=document.documentElement.dataset.theme!=='light';
+ const label=dark?'Switch to light mode':'Switch to dark mode';
+ themeButton.setAttribute('aria-label',label);themeButton.title=label;
+ document.querySelector('meta[name="theme-color"]').content=dark?'#08080a':'#f4f2ec';
+}
+themeButton.onclick=()=>{
+ const next=document.documentElement.dataset.theme==='light'?'dark':'light';
+ document.documentElement.dataset.theme=next;
+ try{localStorage.setItem(themeKey,next)}catch{}
+ syncTheme();
+};
+addEventListener('pageshow',()=>{try{const t=localStorage.getItem(themeKey);if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}syncTheme()});
+addEventListener('storage',ev=>{if(ev.key===themeKey&&(ev.newValue==='light'||ev.newValue==='dark')){document.documentElement.dataset.theme=ev.newValue;syncTheme()}});
+syncTheme();
+
 function update(){
  if(!grid)return;
  const q=search.value.trim().toLowerCase();
