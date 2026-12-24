@@ -1,1 +1,11 @@
-{"name":"samertall-uxui","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node build.mjs && node --test tests.mjs"}}
+{
+  "name": "samertall-uxui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node mirror.mjs && node build.mjs",
+    "test": "node build.mjs && node --test tests.mjs",
+    "mirror": "node mirror.mjs"
+  }
+}
