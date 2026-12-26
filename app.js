@@ -29,7 +29,7 @@ function update(){
  }
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===mode));
  $('[data-saved-nav]').setAttribute('aria-pressed',mode==='saved');
- $('#heading').textContent=mode==='saved'?'Saved designs':q?'Search results':'Explore designs';
+ $('#heading').textContent=mode==='saved'?'Saved designs':q?'Search results':'Collection';
  count.textContent=total;
  empty.hidden=total>0;
  grid.hidden=!total;
@@ -67,14 +67,21 @@ if(grid){
  search.oninput=()=>{update();$('#collection').scrollIntoView()};
  sort.onchange=()=>{reorder();update()};
  document.addEventListener('keydown',ev=>{if(ev.key==='/'&&!ev.metaKey&&!ev.ctrlKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){ev.preventDefault();search.focus()}});
+ const layouts=document.querySelectorAll('[data-layout]');
+ function layout(name){
+  grid.classList.toggle('list-view',name==='list');
+  layouts.forEach(b=>b.setAttribute('aria-pressed',b.dataset.layout===name));
+ }
+ try{layout(localStorage.getItem('uxui-layout')==='list'?'list':'grid')}catch{}
+ layouts.forEach(b=>b.onclick=()=>{layout(b.dataset.layout);try{localStorage.setItem('uxui-layout',b.dataset.layout)}catch{}});
  const slides=[...document.querySelectorAll('.slide')];
  let current=0;
  function show(n){
   current=(n+slides.length)%slides.length;
-  slides.forEach((s,i)=>{s.hidden=i!==current;$('[data-pick="'+i+'"]').setAttribute('aria-pressed',i===current)});
+  slides.forEach((s,i)=>{s.hidden=i!==current;});
  }
  document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>show(current+Number(b.dataset.step)));
- document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>show(Number(b.dataset.pick)));
+
  swipe($('.hero'),n=>show(current+n));
 }
 function swipe(node,action){
@@ -87,7 +94,7 @@ function swipe(node,action){
 }
 if($('#back')){
  try{const path=sessionStorage.getItem('results');if(path?.startsWith('/?')){$('#back').href=path;$('#back').textContent='← Back to results'}}catch{}
- const progress=()=>{$('progress').value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)};
+ const progress=()=>{if($('.return-top'))$('.return-top').hidden=scrollY<innerHeight;$('progress').value=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)};
  addEventListener('scroll',progress,{passive:true});progress();
 }
 if($('#view')){
@@ -102,7 +109,10 @@ if($('#view')){
   if(!dialog.open)dialog.showModal();
  }
  items.forEach((b,n)=>b.onclick=()=>view(n));
- $('#view').onclick=()=>view(0);$('#close').onclick=()=>dialog.close();
+ $('#view').onclick=()=>{
+  const at=items.findIndex(b=>b.getBoundingClientRect().bottom>innerHeight/2);
+  view(at===-1?items.length-1:at);
+ };$('#close').onclick=()=>dialog.close();
  $('#zoom').onclick=img.onclick=()=>zoom(!stage.classList.contains('zoomed'));
  $('#previous').onclick=()=>view(i-1);$('#following').onclick=()=>view(i+1);
  dialog.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();view(i+(e.key==='ArrowLeft'?-1:1))}};
