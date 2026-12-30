@@ -376,3 +376,51 @@ figure:last-child{overflow:hidden;border-radius:0 0 18px 18px}
  .feature-caption strong svg{display:none}
  .gallery-head{font-size:11px}
 }
+
+/* Bilingual archive: Cairo, one persistent language control, logical RTL layout. */
+.lang-toggle{min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:13px;background:var(--chip);font:700 13px/1.3 Cairo,Sora,Inter,sans-serif;color:var(--text);white-space:nowrap}
+.lang-toggle:hover{background:var(--glass-hi);border-color:var(--border)}
+.lang-toggle[lang="en"]{font-family:Sora,Inter,sans-serif;font-size:12px}
+html[lang="ar"] body,html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .primary,html[lang="ar"] .secondary,html[lang="ar"] .wordmark,html[lang="ar"] .wordmark small,html[lang="ar"] button,html[lang="ar"] select,html[lang="ar"] input,html[lang="ar"] .feature-caption strong{font-family:Cairo,Sora,Inter,system-ui,sans-serif;letter-spacing:0}
+html[lang="ar"] body{line-height:1.8}
+html[lang="ar"] .welcome h1{font-size:clamp(45px,5.5vw,77px);line-height:1.35;letter-spacing:0}
+html[lang="ar"] .welcome em{font-family:Cairo,Sora,sans-serif;font-weight:700;font-style:normal;letter-spacing:0}
+html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3{line-height:1.4}
+html[lang="ar"] .kicker,html[lang="ar"] .case-label,html[lang="ar"] .feature-caption small{letter-spacing:0}
+html[dir="rtl"] .nav nav{margin-left:auto;margin-right:0}
+html[dir="rtl"] .nav-controls{margin-left:0;margin-right:auto}
+html[dir="rtl"] .search{direction:rtl}
+html[dir="rtl"] .category-label span{margin-right:0;margin-left:8px}
+html[dir="rtl"] .case-label b{margin-right:0;margin-left:8px}
+html[dir="rtl"] .bookmark{right:auto;left:13px}
+html[dir="rtl"] .feature-caption{left:auto;right:28px;max-width:calc(100% - 132px)}
+html[dir="rtl"] .controls{right:auto;left:24px}
+html[dir="rtl"] .controls>button:first-child svg,html[dir="rtl"] #previous svg{transform:none}
+html[dir="rtl"] .controls>button:last-child svg,html[dir="rtl"] #following svg{transform:rotate(180deg)}
+html[dir="rtl"] .project-title svg{transform:rotate(-135deg)}
+html[dir="rtl"] .section-head small{margin-left:0;margin-right:5px}
+html[dir="rtl"] .list-view .project{padding:10px 10px 10px 16px}
+html[dir="rtl"] .list-view .project-body{padding:0 22px 0 60px}
+html[dir="rtl"] .return-top{right:auto;left:4vw}
+html[lang="ar"] .case-head h1,html[lang="ar"] .intro{overflow-wrap:anywhere}
+html[lang="ar"] .case-credit{flex-wrap:wrap}
+html[lang="ar"] .case-nav a{min-width:0;white-space:normal;text-align:center;overflow-wrap:anywhere}
+@media(max-width:1060px){html[dir="rtl"] .feature-caption{right:16px}html[dir="rtl"] .controls{left:15px}}
+@media(min-width:901px) and (max-width:1160px){.nav{gap:12px}.nav nav{gap:14px}.search{min-width:100px}.nav-controls{gap:6px}.lang-toggle{padding-inline:9px}}
+@media(max-width:900px){.lang-toggle{min-height:38px;padding-inline:9px}.nav-controls{gap:6px}}
+@media(max-width:760px){
+ .lang-toggle{min-height:36px;padding-inline:8px}
+ .nav-controls{gap:5px}
+ html[lang="ar"] .welcome h1{font-size:clamp(37px,9.5vw,57px)}
+ html[dir="rtl"] .nav nav{margin-right:auto;margin-left:0}
+ html[dir="rtl"] .list-view .project-body{padding:0 12px 0 42px}
+ html[dir="rtl"] .list-view .bookmark{left:8px;right:auto}
+ html[dir="rtl"] .feature-caption{max-width:calc(100% - 108px)}
+ html[lang="ar"] .section-head select{max-width:135px}
+}
+@media(max-width:390px){
+ .nav-controls{gap:4px}
+ .lang-toggle{padding-inline:7px;min-height:34px;font-size:12px}
+ .nav-controls .save-filter{padding-inline:7px}
+ .nav-controls .save-filter span{display:none}
+}
